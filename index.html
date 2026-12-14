@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elesabet Degu | Full-Stack Software Developer</title>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Devicon for Technology Badges -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070b14',
+            surface: '#0d1424',
+            surfaceLight: '#131d33',
+            accentCyan: '#38bdf8',
+            accentIndigo: '#818cf8',
+            accentEmerald: '#34d399',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Glassmorphism, Grid Backgrounds, & Modal Animations */
+    :root {
+      --bg-primary: #070b14;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.35);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Architectural Dot/Grid Background */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    .glass-nav {
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.75) 0%, rgba(10, 16, 30, 0.85) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 40px -15px rgba(2, 6, 23, 0.8), 0 0 25px -5px rgba(56, 189, 248, 0.12);
+    }
+
+    .project-card-hover:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Typing Cursor Blink */
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: #38bdf8;
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      animation: blink 0.9s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Modal Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      opacity: 0;
+      transform: scale(0.95) translateY(14px);
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Ambient Top Radial Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 flex justify-center overflow-hidden">
+    <div class="h-[460px] w-[960px] rounded-full bg-gradient-to-tr from-sky-500/15 via-indigo-500/10 to-emerald-500/10 blur-[120px]"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. NAVIGATION BAR                                                     -->
+  <!-- ===================================================================== -->
+  <header class="glass-nav sticky top-0 z-40">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8" aria-label="Primary Navigation">
+      <!-- Brand / Monogram -->
+      <a href="#hero" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 font-mono text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition-transform group-hover:scale-105">
+          ED
+        </div>
+        <div>
+          <span class="block text-sm font-bold tracking-tight text-white">Elesabet Degu</span>
+          <span class="block font-mono text-[11px] text-slate-400">dev.dashboard</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden items-center gap-1 lg:flex">
+        <a href="#hero" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Overview</a>
+        <a href="#status-dashboard" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Status</a>
+        <a href="#about" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">About</a>
+        <a href="#projects" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Projects</a>
+        <a href="#skills" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Skills</a>
+        <a href="#tools" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Tools</a>
+        <a href="#education" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Education</a>
+        <a href="#github-activity" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">GitHub</a>
+        <a href="#contact" class="ml-2 rounded-xl bg-sky-500/15 px-4 py-2 text-xs font-semibold text-sky-300 ring-1 ring-sky-500/30 transition hover:bg-sky-500/25 hover:text-white">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2.5 text-slate-300 hover:bg-white/10 hover:text-white lg:hidden" aria-expanded="false" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-slate-950/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <a href="#hero" class="mobile-nav-link rounded-xl px-3 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">Overview</a>
+        <a href="#status-dashboard" class="mobile-nav-link rounded-xl px-3 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">Status Dashboard</a>
+        <a href="#about" class="mobile-nav-link rounded-xl px-3 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">About Me</a>
+        <a href="#projects" class="mobile-nav-link rounded-xl px-3 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">Projects</a>
+        <a href="#skills" class="mobile-nav-link rounded-xl px-3 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">Technical Skills</a>
+        <a href="#tools" class="mobile-nav-link rounded-xl px-3 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">Tools & Tech</a>
+        <a href="#education" class="mobile-nav-link rounded-xl px-3 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">Education</a>
+        <a href="#github-activity" class="mobile-nav-link rounded-xl px-3 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white">GitHub Activity</a>
+        <a href="#contact" class="mobile-nav-link col-span-2 mt-1 rounded-xl bg-sky-500/20 px-3 py-2.5 text-center font-semibold text-sky-300">Get In Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- ===================================================================== -->
+    <!-- 2. PROFESSIONAL DEVELOPER HERO SECTION                                -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative pt-10 pb-12 sm:pt-16 sm:pb-16">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        
+        <!-- Left Column: Identity, Typing Effect, Summary & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Top Badges: Live Editable Availability + Professional Status -->
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Live Availability Status Indicator with Editable Selector -->
+            <div class="relative inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+              </span>
+              <span id="availability-label">Open to Software Engineering Internships</span>
+              <button id="edit-status-btn" type="button" title="Change live status" class="ml-1 rounded-full p-1 text-emerald-200/80 transition hover:bg-emerald-500/20 hover:text-white">
+                <i data-lucide="pencil" class="h-3 w-3"></i>
+              </button>
+
+              <!-- Status Selector Popover -->
+              <div id="status-popover" class="hidden absolute left-0 top-full z-30 mt-2 w-72 rounded-2xl border border-white/15 bg-slate-900/95 p-3 shadow-2xl backdrop-blur-xl">
+                <p class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Update Live Availability</p>
+                <div class="space-y-1" id="status-options-list">
+                  <!-- Populated by JS -->
+                </div>
+                <div class="mt-2 border-t border-white/10 pt-2">
+                  <div class="flex gap-1.5">
+                    <input id="custom-status-input" type="text" placeholder="Custom status..." class="w-full rounded-lg border border-white/10 bg-slate-950 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none">
+                    <button id="save-custom-status-btn" type="button" class="rounded-lg bg-sky-500 px-2.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400">Set</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Professional Status Tag -->
+            <div class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/25 bg-sky-500/10 px-3.5 py-1.5 text-xs font-medium text-sky-300">
+              <i data-lucide="code-2" class="h-3.5 w-3.5"></i>
+              <span id="hero-prof-status">Building real-world web applications</span>
+            </div>
+          </div>
+
+          <!-- Name & Primary Title -->
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Developer Identity &amp; Portfolio</p>
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Elesabet Degu
+            </h1>
+            <h2 class="bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 bg-clip-text text-xl font-bold text-transparent sm:text-2xl">
+              Full-Stack Software Developer
+            </h2>
+          </div>
+
+          <!-- Animated Typing Effect Bar -->
+          <div class="flex items-center gap-2.5 rounded-xl border border-white/10 bg-slate-900/70 px-4 py-2.5 font-mono text-sm sm:text-base w-fit max-w-full">
+            <span class="text-emerald-400 select-none">&gt;_</span>
+            <span class="text-slate-400">Focus:</span>
+            <span id="typed-role" class="font-semibold text-white">Full-Stack Developer</span><span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+          <!-- Short Professional Introduction & Development Summary -->
+          <div class="space-y-3 text-sm leading-relaxed text-slate-300 sm:text-base max-w-2xl">
+            <p id="hero-intro">
+              Passionate about designing reliable backend architectures, structured relational databases, and clean, responsive web interfaces that solve practical real-world problems.
+            </p>
+            <p id="hero-summary" class="text-xs sm:text-sm text-slate-400 border-l-2 border-sky-500/50 pl-3.5">
+              Experienced in building end-to-end web systems using Python, FastAPI, MySQL, SQLAlchemy, Supabase, and modern JavaScript—with a strong emphasis on authentication security, data integrity, and maintainable code.
+            </p>
+          </div>
+
+          <!-- Location & Social Links Row -->
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-xs sm:text-sm text-slate-300">
+            <span class="inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 border border-white/10">
+              <i data-lucide="map-pin" class="h-4 w-4 text-rose-400"></i>
+              <span id="hero-location">Ethiopia</span>
+            </span>
+
+            <a id="hero-github-link" href="#github-activity" data-placeholder-type="github" class="external-placeholder-link inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-slate-300 transition hover:border-sky-400/40 hover:bg-sky-500/10 hover:text-white">
+              <i class="devicon-github-original text-sm"></i>
+              <span>GitHub</span>
+            </a>
+
+            <a id="hero-linkedin-link" href="#contact" data-placeholder-type="linkedin" class="external-placeholder-link inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-slate-300 transition hover:border-sky-400/40 hover:bg-sky-500/10 hover:text-white">
+              <i class="devicon-linkedin-plain text-sm text-sky-400"></i>
+              <span>LinkedIn</span>
+            </a>
+
+            <a id="hero-email-link" href="#contact" data-placeholder-type="email" class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-slate-300 transition hover:border-emerald-400/40 hover:bg-emerald-500/10 hover:text-white">
+              <i data-lucide="mail" class="h-4 w-4 text-emerald-400"></i>
+              <span>Email Contact</span>
+            </a>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#projects" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:from-sky-400 hover:to-indigo-500 focus:outline-none focus:ring-2 focus:ring-sky-400">
+              <i data-lucide="folder-kanban" class="h-4 w-4"></i>
+              <span>Explore My Projects</span>
+            </a>
+
+            <button id="download-cv-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900/90 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400">
+              <i data-lucide="file-down" class="h-4 w-4 text-sky-400"></i>
+              <span>Download CV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Professional Profile Image Placeholder Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card relative mx-auto max-w-md rounded-3xl p-6 sm:p-7">
+            <!-- Decorative Corner Accents -->
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+                <span class="h-3 w-3 rounded-full bg-amber-500/80"></span>
+                <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">profile_card.tsx</span>
+            </div>
+
+            <!-- Profile Avatar Container with Local Image Preview Uploader -->
+            <div class="mt-6 flex flex-col items-center text-center">
+              <div class="group relative">
+                <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-emerald-400 opacity-50 blur transition duration-500 group-hover:opacity-80"></div>
+                <div id="profile-avatar-frame" class="relative flex h-44 w-44 sm:h-48 sm:w-48 flex-col items-center justify-center overflow-hidden rounded-3xl border border-white/15 bg-slate-900">
+                  <!-- Default Geometric Developer Illustration / Placeholder -->
+                  <div id="profile-placeholder-graphic" class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-slate-800/80 to-slate-950 p-4">
+                    <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/30 text-2xl font-extrabold tracking-wider text-sky-300 shadow-inner">
+                      ED
+                    </div>
+                    <span class="mt-3 font-mono text-[11px] text-slate-400">Elesabet Degu</span>
+                    <span class="mt-0.5 text-[10px] text-slate-500">Profile Photo Placeholder</span>
+                  </div>
+                  <img id="profile-uploaded-img" src="" alt="Elesabet Degu Profile" class="hidden h-full w-full object-cover" />
+                </div>
+
+                <!-- Optional Local Preview Upload Button -->
+                <label for="profile-photo-input" title="Preview your profile photo locally" class="absolute -bottom-2 -right-2 flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/15 bg-slate-900 px-3 py-1.5 text-[11px] font-medium text-slate-200 shadow-lg transition hover:border-sky-400 hover:text-sky-300">
+                  <i data-lucide="camera" class="h-3.5 w-3.5 text-sky-400"></i>
+                  <span>Photo</span>
+                </label>
+                <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+              </div>
+
+              <h3 class="mt-5 text-lg font-bold text-white">Elesabet Degu</h3>
+              <p class="text-xs font-medium text-sky-400">Full-Stack Software Developer</p>
+
+              <!-- Quick Technical Identity Tags -->
+              <div class="mt-4 flex flex-wrap justify-center gap-1.5">
+                <span class="rounded-lg bg-white/5 px-2.5 py-1 font-mono text-[11px] text-slate-300 border border-white/10">Python / FastAPI</span>
+                <span class="rounded-lg bg-white/5 px-2.5 py-1 font-mono text-[11px] text-slate-300 border border-white/10">JavaScript</span>
+                <span class="rounded-lg bg-white/5 px-2.5 py-1 font-mono text-[11px] text-slate-300 border border-white/10">MySQL &amp; Supabase</span>
+              </div>
+
+              <!-- Mini Architecture Readiness Bar -->
+              <div class="mt-6 w-full rounded-2xl border border-white/10 bg-slate-950/70 p-3.5 text-left">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-400">Internship &amp; Engineering Readiness</span>
+                  <span class="font-mono text-emerald-400">Active</span>
+                </div>
+                <div class="mt-2 grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
+                  <div class="rounded-lg bg-white/5 py-1.5 text-slate-300">REST APIs</div>
+                  <div class="rounded-lg bg-white/5 py-1.5 text-slate-300">Auth / JWT</div>
+                  <div class="rounded-lg bg-white/5 py-1.5 text-slate-300">SQL DBs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DEVELOPER STATUS DASHBOARD                                         -->
+    <!-- ===================================================================== -->
+    <section id="status-dashboard" class="py-8">
+      <div class="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Live Telemetry &amp; Overview</span>
+          <h2 class="text-xl font-bold text-white sm:text-2xl">Developer Status Dashboard</h2>
+        </div>
+        <p class="font-mono text-xs text-slate-400">Synced directly from centralized portfolio records</p>
+      </div>
+
+      <!-- Bento Grid Metrics -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        
+        <!-- Card 1: Developer Role -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Developer Role</span>
+            <div class="rounded-xl bg-sky-500/15 p-2 text-sky-400">
+              <i data-lucide="terminal" class="h-4 w-4"></i>
+            </div>
+          </div>
+          <p id="dash-role" class="mt-3 text-base font-bold text-white">Full-Stack Software Developer</p>
+          <p class="mt-1 text-xs text-slate-400">End-to-end web &amp; API engineering</p>
+        </div>
+
+        <!-- Card 2: Current Development Focus -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Current Focus</span>
+            <div class="rounded-xl bg-indigo-500/15 p-2 text-indigo-400">
+              <i data-lucide="layers" class="h-4 w-4"></i>
+            </div>
+          </div>
+          <p id="dash-focus" class="mt-3 text-base font-bold text-white">Full-Stack Web Applications</p>
+          <p class="mt-1 text-xs text-slate-400">RESTful APIs, RBAC &amp; relational schemas</p>
+        </div>
+
+        <!-- Card 3: Completed Projects (Calculated from Portfolio Records) -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Completed Projects</span>
+            <div class="rounded-xl bg-emerald-500/15 p-2 text-emerald-400">
+              <i data-lucide="folder-check" class="h-4 w-4"></i>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="dash-project-count" class="font-mono text-3xl font-extrabold text-white">2</span>
+            <span class="text-xs text-emerald-400">Verified builds</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">Calculated from portfolio records</p>
+        </div>
+
+        <!-- Card 4: Public GitHub Repositories (Retrieved from GitHub when configured) -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Public GitHub Repos</span>
+            <div class="rounded-xl bg-amber-500/15 p-2 text-amber-400">
+              <i data-lucide="git-branch" class="h-4 w-4"></i>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="dash-repo-count" class="font-mono text-2xl font-extrabold text-white">—</span>
+            <span id="dash-repo-status" class="text-xs text-slate-400">Pending username</span>
+          </div>
+          <a href="#github-activity" class="mt-1 inline-flex items-center gap-1 text-xs text-sky-400 hover:underline">
+            <span>Connect GitHub handle</span>
+            <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Second Row: Languages, Active Stack, and Current Project Highlights -->
+      <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <!-- Main Programming Languages -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-4">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <i data-lucide="code" class="h-4 w-4 text-sky-400"></i>
+            <span>Main Programming Languages</span>
+          </div>
+          <div id="dash-languages" class="mt-3.5 flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Technologies Currently Being Used -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-4">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <i data-lucide="cpu" class="h-4 w-4 text-indigo-400"></i>
+            <span>Technologies Currently Used</span>
+          </div>
+          <div id="dash-technologies" class="mt-3.5 flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Current Portfolio Project Highlights -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-4">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <i data-lucide="sparkles" class="h-4 w-4 text-emerald-400"></i>
+            <span>Portfolio Project Highlights</span>
+          </div>
+          <div id="dash-project-highlights" class="mt-3.5 space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. ABOUT ME INTRODUCTION                                              -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-12 sm:py-16">
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-sky-400">01 // About Me</span>
+            <h2 class="text-2xl font-bold text-white sm:text-3xl">
+              Engineering practical, data-driven web applications from database to interface.
+            </h2>
+            <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+              I am <strong class="font-semibold text-white">Elesabet Degu</strong>, a Full-Stack Software Developer based in Ethiopia dedicated to building functional, structured web applications. My engineering approach centers on clean API architecture, secure authentication workflows, and well-modeled relational databases paired with intuitive user interfaces.
+            </p>
+            <p class="text-sm leading-relaxed text-slate-400 sm:text-base">
+              Through building end-to-end systems—such as a multi-role job recruitment portal powered by FastAPI and MySQL, and a hotel reservation platform preventing double-bookings with Supabase and SQL—I focus on translating complex operational requirements into dependable software solutions. I am actively seeking software engineering internship opportunities where I can contribute to production codebases and grow alongside experienced engineering teams.
+            </p>
+          </div>
+
+          <!-- Core Engineering Principles -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+            <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-4">
+              <div class="flex items-center gap-3">
+                <div class="rounded-xl bg-sky-500/15 p-2.5 text-sky-400">
+                  <i data-lucide="shield-check" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Security &amp; Role-Based Access</h3>
+                  <p class="text-xs text-slate-400">JWT authentication and clear separation of user, admin, and employer permissions.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-4">
+              <div class="flex items-center gap-3">
+                <div class="rounded-xl bg-indigo-500/15 p-2.5 text-indigo-400">
+                  <i data-lucide="database" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Data Integrity &amp; Relational Design</h3>
+                  <p class="text-xs text-slate-400">Normalized schemas with SQLAlchemy ORM, MySQL, and Supabase PostgreSQL.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-4 sm:col-span-2 lg:col-span-1">
+              <div class="flex items-center gap-3">
+                <div class="rounded-xl bg-emerald-500/15 p-2.5 text-emerald-400">
+                  <i data-lucide="layout" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Responsive User Experience</h3>
+                  <p class="text-xs text-slate-400">Accessible, mobile-ready interfaces built with semantic HTML5, CSS3, and JavaScript.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. FEATURED PROJECTS ("MY FEATURED PROJECTS")                         -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="py-12 sm:py-16">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-sky-400">02 // Interactive Showcase</span>
+          <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">My Featured Projects</h2>
+          <p class="mt-1.5 text-sm text-slate-400">Click any project card, icon, or button to inspect architecture, implementation details, and UI previews.</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+          <input
+            id="project-search-input"
+            type="text"
+            placeholder="Search name, tech, or category..."
+            class="w-full rounded-xl border border-white/10 bg-slate-900/90 py-2.5 pl-10 pr-9 text-sm text-white placeholder-slate-500 transition focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
+          />
+          <button id="clear-search-btn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" title="Clear search">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="project-filter-bar" class="mt-6 flex flex-wrap items-center gap-2">
+        <!-- Filter buttons rendered dynamically by JS -->
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Project cards rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="projects-empty-state" class="hidden mt-8 rounded-3xl border border-dashed border-white/15 bg-slate-900/40 p-12 text-center">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-slate-400">
+          <i data-lucide="search-x" class="h-6 w-6"></i>
+        </div>
+        <h3 class="mt-4 text-base font-semibold text-white">No matching projects found</h3>
+        <p class="mt-1 text-xs text-slate-400">Try adjusting your search keywords or resetting the active category filter.</p>
+        <button id="reset-filters-btn" type="button" class="mt-4 rounded-xl bg-sky-500/20 px-4 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/30">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. TECHNICAL SKILLS                                                   -->
+    <!-- ===================================================================== -->
+    <section id="skills" class="py-12 sm:py-16">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-sky-400">03 // Core Competencies</span>
+        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Technical Skills</h2>
+        <p class="mt-1 text-sm text-slate-400">Capabilities demonstrated directly across my full-stack software projects.</p>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <!-- Populated by JS from portfolioData.skills -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. DEVELOPMENT TOOLS AND TECHNOLOGIES                                 -->
+    <!-- ===================================================================== -->
+    <section id="tools" class="py-12 sm:py-16">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-sky-400">04 // Environment &amp; Stack</span>
+        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Development Tools &amp; Technologies</h2>
+        <p class="mt-1 text-sm text-slate-400">Frameworks, databases, version control, and developer environments in active use.</p>
+      </div>
+
+      <div id="tools-grid" class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-5">
+        <!-- Populated by JS from portfolioData.tools -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. EDUCATION AND EXPERIENCE                                           -->
+    <!-- ===================================================================== -->
+    <section id="education" class="py-12 sm:py-16">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-sky-400">05 // Academic &amp; Engineering Path</span>
+        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Education &amp; Development Experience</h2>
+        <p class="mt-1 text-sm text-slate-400">Academic foundation and hands-on project engineering milestones.</p>
+      </div>
+
+      <div id="education-timeline" class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Populated by JS from portfolioData.educationAndExperience -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. GITHUB ACTIVITY                                                    -->
+    <!-- ===================================================================== -->
+    <section id="github-activity" class="py-12 sm:py-16">
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 lg:flex-row lg:items-center">
+          <div>
+            <div class="flex items-center gap-2">
+              <i class="devicon-github-original text-xl text-white"></i>
+              <span class="font-mono text-xs uppercase tracking-wider text-sky-400">06 // Source Control</span>
+            </div>
+            <h2 class="mt-1 text-2xl font-bold text-white">GitHub Activity &amp; Repositories</h2>
+            <p class="mt-1 text-xs sm:text-sm text-slate-400">
+              Connect a valid GitHub username to fetch live public repository metadata via the GitHub REST API, or inspect tracked project repositories below.
+            </p>
+          </div>
+
+          <!-- Live GitHub Username Sync Control -->
+          <form id="github-sync-form" class="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-slate-500">@</span>
+              <input
+                id="github-username-input"
+                type="text"
+                placeholder="Enter GitHub username"
+                class="w-full rounded-xl border border-white/10 bg-slate-950 py-2.5 pl-7 pr-3 text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none sm:w-52"
+              />
+            </div>
+            <button type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-sky-500 hover:text-slate-950">
+              <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+              <span>Fetch Repos</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- GitHub Dynamic Output Area -->
+        <div id="github-content-area" class="mt-6">
+          <!-- Populated by JS: Shows real fetched repos if username provided, or clean project repository status placeholders without fake stats -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 10. CONTACT SECTION                                                   -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-12 sm:py-16">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        
+        <!-- Left: Contact Details & Direct Links -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-sky-400">07 // Connect</span>
+            <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Let’s Build Together</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Interested in discussing software engineering internships, full-stack web development roles, or project collaboration? Reach out directly using any channel below.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Email Card -->
+            <div class="glass-card flex items-center justify-between rounded-2xl p-4">
+              <div class="flex items-center gap-3.5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                  <i data-lucide="mail" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400">Email Address</p>
+                  <p id="contact-email-display" class="font-mono text-xs sm:text-sm font-medium text-white">elesabet.degu@example.com</p>
+                </div>
+              </div>
+              <button id="copy-email-btn" type="button" class="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-emerald-400/40 hover:text-white">
+                Copy
+              </button>
+            </div>
+
+            <!-- Location Card -->
+            <div class="glass-card flex items-center gap-3.5 rounded-2xl p-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
+                <i data-lucide="map-pin" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Location</p>
+                <p class="text-sm font-medium text-white">Ethiopia</p>
+              </div>
+            </div>
+
+            <!-- GitHub & LinkedIn Links -->
+            <div class="grid grid-cols-2 gap-3">
+              <a id="contact-github-btn" href="#github-activity" data-placeholder-type="github" class="external-placeholder-link glass-card flex items-center justify-center gap-2 rounded-2xl p-4 text-sm font-semibold text-slate-200 hover:text-white">
+                <i class="devicon-github-original text-base"></i>
+                <span>GitHub</span>
+              </a>
+              <a id="contact-linkedin-btn" href="#contact" data-placeholder-type="linkedin" class="external-placeholder-link glass-card flex items-center justify-center gap-2 rounded-2xl p-4 text-sm font-semibold text-slate-200 hover:text-white">
+                <i class="devicon-linkedin-plain text-base text-sky-400"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Message Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+            <h3 class="text-lg font-bold text-white">Send a Direct Message</h3>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="sender-name" class="mb-1.5 block text-xs font-medium text-slate-300">Your Name</label>
+                <input id="sender-name" type="text" required placeholder="e.g., Bereket Tadesse" class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none">
+              </div>
+              <div>
+                <label for="sender-email" class="mb-1.5 block text-xs font-medium text-slate-300">Your Email</label>
+                <input id="sender-email" type="email" required placeholder="recruiter@company.com" class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none">
+              </div>
+            </div>
+            <div>
+              <label for="sender-subject" class="mb-1.5 block text-xs font-medium text-slate-300">Subject</label>
+              <input id="sender-subject" type="text" required placeholder="Software Engineering Internship Opportunity" class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none">
+            </div>
+            <div>
+              <label for="sender-message" class="mb-1.5 block text-xs font-medium text-slate-300">Message</label>
+              <textarea id="sender-message" rows="4" required placeholder="Hello Elesabet, I reviewed your portfolio projects..." class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="text-xs text-slate-400">Drafts directly to your email client or copies message.</span>
+              <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:from-sky-400 hover:to-indigo-500">
+                <i data-lucide="send" class="h-4 w-4"></i>
+                <span>Prepare Message</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 11. PROFESSIONAL FOOTER                                               -->
+  <!-- ===================================================================== -->
+  <footer class="mt-12 border-t border-white/10 bg-slate-950/80">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-indigo-600 font-mono text-xs font-bold text-slate-950">
+          ED
+        </div>
+        <p class="text-xs text-slate-400">
+          &copy; <span id="footer-year"></span> <span class="font-semibold text-slate-200">Elesabet Degu</span>. Full-Stack Software Developer &bull; Ethiopia.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-5 text-xs text-slate-400">
+        <a href="#projects" class="hover:text-white">Projects</a>
+        <a href="#skills" class="hover:text-white">Skills</a>
+        <a href="#education" class="hover:text-white">Education</a>
+        <a href="#hero" class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-slate-300 hover:border-sky-400/40 hover:text-white">
+          <span>Back to top</span>
+          <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE PROJECT DETAIL MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 sm:p-6 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-panel relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-slate-900 shadow-2xl">
+      
+      <!-- Modal Top Sticky Header -->
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 bg-slate-900/95 px-5 py-4 sm:px-7">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="modal-project-icon" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-400 border border-sky-400/30">
+            <!-- Icon injected by JS -->
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="modal-project-index" class="font-mono text-[11px] text-sky-400">PROJECT 01 / 02</span>
+            </div>
+            <h2 id="modal-project-title" class="truncate text-lg font-bold text-white sm:text-xl">Project Title</h2>
+          </div>
+        </div>
+
+        <!-- Prev / Next / Close Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="modal-prev-btn" type="button" title="Previous Project" class="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-2.5 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white">
+            <i data-lucide="chevron-left" class="h-4 w-4"></i>
+            <span class="hidden sm:inline">Prev</span>
+          </button>
+          <button id="modal-next-btn" type="button" title="Next Project" class="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-2.5 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white">
+            <span class="hidden sm:inline">Next</span>
+            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+          </button>
+          <button id="modal-close-btn" type="button" aria-label="Close modal" class="ml-1 rounded-xl border border-white/10 bg-white/5 p-2 text-slate-400 transition hover:border-rose-500/40 hover:bg-rose-500/15 hover:text-rose-300">
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modal-body-scroll" class="overflow-y-auto p-5 sm:p-7 space-y-7">
+        
+        <!-- External Links & Categories Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-slate-950/60 p-4">
+          <div id="modal-categories" class="flex flex-wrap gap-1.5">
+            <!-- Category badges -->
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a id="modal-github-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:border-sky-400/50 hover:bg-sky-500/15">
+              <i class="devicon-github-original text-sm"></i>
+              <span id="modal-github-label">GitHub Repository</span>
+            </a>
+            <a id="modal-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:from-sky-400 hover:to-indigo-500">
+              <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+              <span id="modal-live-label">Live Demonstration</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Screenshots / UI Previews Carousel -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-300">
+              <i data-lucide="monitor-smartphone" class="h-4 w-4 text-sky-400"></i>
+              <span>Interactive Interface Previews</span>
+            </h3>
+            <div id="modal-preview-tabs" class="flex flex-wrap gap-1.5">
+              <!-- Screen tabs rendered by JS -->
+            </div>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-slate-950">
+            <!-- Mock Browser Top Chrome -->
+            <div class="flex items-center justify-between border-b border-white/10 bg-slate-900/90 px-4 py-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/70"></span>
+              </div>
+              <span id="modal-preview-url" class="rounded-md bg-slate-950 px-3 py-0.5 font-mono text-[11px] text-slate-400">localhost:8000/preview</span>
+              <span id="modal-preview-caption-badge" class="font-mono text-[11px] text-sky-400">Screen 1/3</span>
+            </div>
+            <!-- Interactive UI Preview Viewport -->
+            <div id="modal-preview-stage" class="p-4 sm:p-6">
+              <!-- Rendered UI wireframe preview by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Description, Objectives & Problem Solved -->
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-slate-950/50 p-5 lg:col-span-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400">Full Project Overview</h3>
+            <p id="modal-full-description" class="mt-2 text-sm leading-relaxed text-slate-200"></p>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-slate-950/50 p-5">
+            <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-400">
+              <i data-lucide="target" class="h-4 w-4"></i>
+              <span>Project Objectives</span>
+            </h3>
+            <p id="modal-objectives" class="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-300"></p>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-slate-950/50 p-5">
+            <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-400">
+              <i data-lucide="alert-circle" class="h-4 w-4"></i>
+              <span>Problem It Solves</span>
+            </h3>
+            <p id="modal-problem" class="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-300"></p>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-slate-950/50 p-5">
+            <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+              <i data-lucide="user-check" class="h-4 w-4"></i>
+              <span>My Contributions</span>
+            </h3>
+            <p id="modal-contributions" class="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-300"></p>
+          </div>
+        </div>
+
+        <!-- Main Functionalities & Important Implementation Details -->
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div class="rounded-2xl border border-white/10 bg-slate-950/50 p-5 lg:col-span-6">
+            <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
+              <i data-lucide="check-square" class="h-4 w-4 text-emerald-400"></i>
+              <span>Main Functionalities</span>
+            </h3>
+            <ul id="modal-features-list" class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-slate-950/50 p-5 lg:col-span-6">
+            <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
+              <i data-lucide="cpu" class="h-4 w-4 text-sky-400"></i>
+              <span>Important Implementation Details</span>
+            </h3>
+            <p id="modal-implementation" class="mt-3 text-xs sm:text-sm leading-relaxed text-slate-300"></p>
+          </div>
+        </div>
+
+        <!-- Categorized Technology Stack Breakdown (Strictly Accurate Per Project) -->
+        <div class="rounded-2xl border border-white/10 bg-slate-950/70 p-5">
+          <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
+            <i data-lucide="wrench" class="h-4 w-4 text-sky-400"></i>
+            <span>Technologies &amp; Tools Architecture</span>
+          </h3>
+          <div id="modal-tech-breakdown" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Populated dynamically with only categories present in that project -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER (Replaces any browser alert/confirm)        -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: CENTRALIZED DATA STORE & INTERACTIVE ENGINE               -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CENTRALIZED PORTFOLIO DATA STORE
+     * =========================================================================
+     * Edit this single object to update personal status, links, skills,
+     * education, or add new projects across the entire dashboard.
+     * No statistics, repositories, or corporate roles are fabricated.
+     */
+    const portfolioData = {
+      profile: {
+        name: "Elesabet Degu",
+        title: "Full-Stack Software Developer",
+        professionalStatus: "Building real-world web applications",
+        location: "Ethiopia",
+        availabilityOptions: [
+          "Open to Software Engineering Internships",
+          "Building Full-Stack Web Applications",
+          "Available for Collaborative Projects"
+        ],
+        currentAvailability: "Open to Software Engineering Internships",
+        typingRoles: [
+          "Full-Stack Developer",
+          "Backend Developer",
+          "Frontend Developer",
+          "Software Engineering Enthusiast"
+        ],
+        shortIntro:
+          "Software developer focused on designing reliable backend APIs, normalized relational databases, and clean, responsive web interfaces that solve practical everyday problems.",
+        developmentSummary:
+          "Hands-on experience building end-to-end web systems using Python, FastAPI, MySQL, SQLAlchemy, Supabase, HTML5, CSS3, and JavaScript—emphasizing authentication security, role-based access control, and database integrity.",
+        links: {
+          githubUsername: "", // Add your GitHub handle (e.g., "elesabet-degu") to auto-sync public repos
+          githubUrl: "",      // Add full GitHub profile URL when ready
+          linkedinUrl: "",    // Add full LinkedIn profile URL when ready
+          email: "elesabet.degu@example.com" // Replace with your active email address
+        }
+      },
+
+      dashboardStatus: {
+        role: "Full-Stack Software Developer",
+        currentFocus: "Full-Stack Web Applications & RESTful APIs",
+        mainLanguages: ["Python", "JavaScript", "SQL"],
+        activeTechnologies: [
+          "FastAPI",
+          "MySQL",
+          "SQLAlchemy",
+          "Supabase",
+          "HTML5",
+          "CSS3"
+        ]
+      },
+
+      /**
+       * FEATURED PROJECTS
+       * Strictly contains accurate technologies and features for each system.
+       */
+      projects: [
+        {
+          id: "ethiopian-job-portal",
+          name: "Ethiopian Job Portal",
+          icon: "briefcase",
+          accentColor: "sky",
+          categories: [
+            "Full-Stack Applications",
+            "Backend Projects",
+            "Database Projects",
+            "Frontend Projects"
+          ],
+          shortDescription:
+            "A full-stack job recruitment platform connecting job seekers and employers through an online recruitment system.",
+          fullDescription:
+            "The Ethiopian Job Portal is a full-stack online recruitment web application engineered to connect job seekers and employers within a unified, role-verified ecosystem. Powered by a Python FastAPI backend and a relational MySQL database managed via SQLAlchemy, the platform supports multi-role registration, JWT-secured sessions, structured job postings, CV file uploads, and administrative moderation.",
+          objectives:
+            "Streamline recruitment workflows between candidates and employers, enforce secure role-based access across three distinct user roles, and centralize job listings and CV submissions in a structured database.",
+          problemSolved:
+            "Eliminates fragmented, manual hiring workflows by providing a centralized, searchable recruitment platform with administrator-approved job postings and organized digital CV management.",
+          features: [
+            "User registration and login",
+            "JWT authentication",
+            "Job seeker and employer roles",
+            "Employer job posting",
+            "Job application management",
+            "Administrator job approval",
+            "CV uploading",
+            "REST API integration",
+            "Database management"
+          ],
+          techStack: {
+            Frontend: ["HTML5", "CSS3", "JavaScript"],
+            Backend: ["Python", "FastAPI", "JWT"],
+            Database: ["MySQL", "SQLAlchemy"],
+            Tools: ["VS Code", "Git", "GitHub"]
+          },
+          allTechTags: [
+            "Python",
+            "FastAPI",
+            "MySQL",
+            "SQLAlchemy",
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "JWT",
+            "Git",
+            "GitHub"
+          ],
+          contributions:
+            "Architected the relational MySQL database schema using SQLAlchemy ORM, developed RESTful FastAPI endpoints protected by JWT role-based authentication, built CV upload handling, and created responsive frontend interfaces for job seekers, employers, and administrators.",
+          implementationDetails:
+            "Implemented secure password hashing and JWT bearer token verification with role guards separating Job Seeker, Employer, and Administrator privileges. Structured relational foreign keys linking users, employer profiles, job listings, and submitted CV applications, accompanied by an admin approval workflow before postings go public.",
+          githubUrl: "", // Placeholder until repository URL is provided
+          liveUrl: "",   // Placeholder until deployment URL is provided
+          previews: [
+            {
+              title: "Job Seeker Feed",
+              url: "api.jobportal.local/jobs/approved",
+              render: () => `
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-slate-900/90 p-3">
+                    <div class="flex items-center gap-2">
+                      <span class="rounded-lg bg-sky-500/20 px-2.5 py-1 font-mono text-xs font-semibold text-sky-300">GET /api/jobs</span>
+                      <span class="text-xs text-slate-300">Verified Listings Portal</span>
+                    </div>
+                    <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] text-emerald-300">JWT Authenticated</span>
+                  </div>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div class="rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-white">Backend Python Developer</span>
+                        <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">Admin Approved</span>
+                      </div>
+                      <p class="mt-1 text-[11px] text-slate-400">Addis Ababa &bull; Full-Time &bull; FastAPI / MySQL</p>
+                      <div class="mt-3 flex items-center justify-between">
+                        <span class="font-mono text-[10px] text-slate-500">CV Upload Ready (PDF)</span>
+                        <span class="rounded-lg bg-sky-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950">Apply + Attach CV</span>
+                      </div>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-white">Frontend Web Developer</span>
+                        <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">Admin Approved</span>
+                      </div>
+                      <p class="mt-1 text-[11px] text-slate-400">Remote / Ethiopia &bull; HTML5 / CSS3 / JS</p>
+                      <div class="mt-3 flex items-center justify-between">
+                        <span class="font-mono text-[10px] text-slate-500">Role: Job Seeker</span>
+                        <span class="rounded-lg bg-sky-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950">Apply + Attach CV</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `
+            },
+            {
+              title: "Employer & CV Manager",
+              url: "api.jobportal.local/employer/applications",
+              render: () => `
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between rounded-xl border border-indigo-500/25 bg-indigo-500/10 p-3">
+                    <span class="text-xs font-semibold text-indigo-200">Employer Dashboard &mdash; Post Jobs &amp; Review Applicant CVs</span>
+                    <span class="font-mono text-[11px] text-indigo-300">Role: EMPLOYER</span>
+                  </div>
+                  <div class="space-y-2 text-xs">
+                    <div class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-900/70 p-3">
+                      <div>
+                        <p class="font-semibold text-white">Application #104 &mdash; Candidate CV Uploaded</p>
+                        <p class="text-[11px] text-slate-400">Stored via FastAPI file endpoint &amp; linked in MySQL</p>
+                      </div>
+                      <span class="rounded-lg border border-sky-400/30 bg-sky-500/10 px-2.5 py-1 font-mono text-[11px] text-sky-300">Download CV</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-900/70 p-3">
+                      <div>
+                        <p class="font-semibold text-white">New Job Draft &mdash; Database Administrator</p>
+                        <p class="text-[11px] text-slate-400">Status: Awaiting Administrator Approval</p>
+                      </div>
+                      <span class="rounded-lg bg-amber-500/15 px-2.5 py-1 font-mono text-[11px] text-amber-300">Pending Review</span>
+                    </div>
+                  </div>
+                </div>
+              `
+            },
+            {
+              title: "Admin Approval Queue",
+              url: "api.jobportal.local/admin/moderation",
+              render: () => `
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3">
+                    <span class="text-xs font-semibold text-emerald-200">Administrator Moderation &amp; Database Oversight</span>
+                    <span class="font-mono text-[11px] text-emerald-300">Role: ADMIN</span>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-slate-900/70 p-3.5 text-xs space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p class="font-semibold text-white">Listing Approval Verification</p>
+                        <p class="text-[11px] text-slate-400">Administrators verify employer job submissions prior to public listing visibility.</p>
+                      </div>
+                      <div class="flex gap-2">
+                        <span class="rounded-lg bg-emerald-500 px-3 py-1 font-semibold text-slate-950">Approve</span>
+                        <span class="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1 text-rose-300">Reject</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `
+            }
+          ]
+        },
+
+        {
+          id: "grand-luxe-hotel-reservation",
+          name: "Grand Luxe Hotel Reservation System",
+          icon: "building-2",
+          accentColor: "indigo",
+          categories: [
+            "Full-Stack Applications",
+            "Frontend Projects",
+            "Database Projects"
+          ],
+          shortDescription:
+            "A hotel reservation platform that enables customers to explore available rooms and manage their reservations.",
+          fullDescription:
+            "The Grand Luxe Hotel Reservation System is a full-stack hospitality booking web application that allows guests to browse room categories, check real-time date availability, submit reservations, and manage their bookings. Backed by Supabase and SQL database services, the system includes an administrator dashboard for full reservation management and automated double-booking prevention.",
+          objectives:
+            "Provide guests with a seamless room exploration and reservation workflow while equipping hotel administrators with reliable booking oversight and conflict-free room scheduling.",
+          problemSolved:
+            "Prevents overlapping room reservations and manual scheduling conflicts by validating check-in and check-out date intervals against live SQL database records before confirming bookings.",
+          features: [
+            "Customer registration and login",
+            "Room browsing",
+            "Reservation management",
+            "Administrator dashboard",
+            "Booking management",
+            "Double-booking prevention",
+            "Database integration"
+          ],
+          techStack: {
+            Frontend: ["HTML5", "CSS3", "JavaScript"],
+            "Backend & Database Services": ["Supabase", "SQL"],
+            Tools: ["VS Code", "Git", "GitHub"]
+          },
+          allTechTags: [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "Supabase",
+            "SQL",
+            "Git",
+            "GitHub"
+          ],
+          contributions:
+            "Developed responsive customer and administrative interfaces using HTML5, CSS3, and JavaScript, integrated Supabase authentication and SQL database queries, and implemented date-range conflict checks to prevent double bookings.",
+          implementationDetails:
+            "Engineered date-overlap validation logic querying existing active reservations in Supabase SQL tables before committing new bookings. Separated customer self-service reservation views from administrator booking management controls.",
+          githubUrl: "", // Placeholder until repository URL is provided
+          liveUrl: "",   // Placeholder until deployment URL is provided
+          previews: [
+            {
+              title: "Room Browsing Catalog",
+              url: "grandluxe.local/rooms",
+              render: () => `
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-slate-900/90 p-3">
+                    <span class="text-xs font-semibold text-white">Available Suites &amp; Rooms</span>
+                    <span class="rounded-full bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">Supabase Live Sync</span>
+                  </div>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div class="rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-white">Executive Deluxe Suite</span>
+                        <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">Available</span>
+                      </div>
+                      <p class="mt-1 text-[11px] text-slate-400">King Bed &bull; City View &bull; Wi-Fi &amp; Breakfast</p>
+                      <div class="mt-3 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-slate-300">Room #302</span>
+                        <span class="rounded-lg bg-indigo-500 px-2.5 py-1 text-[11px] font-semibold text-white">Reserve Room</span>
+                      </div>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-slate-900/60 p-3.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-white">Royal Panoramic Suite</span>
+                        <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">Available</span>
+                      </div>
+                      <p class="mt-1 text-[11px] text-slate-400">2 Guests &bull; Lounge Access &bull; Balcony</p>
+                      <div class="mt-3 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-slate-300">Room #405</span>
+                        <span class="rounded-lg bg-indigo-500 px-2.5 py-1 text-[11px] font-semibold text-white">Reserve Room</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `
+            },
+            {
+              title: "Double-Booking Guard",
+              url: "grandluxe.local/booking/validate",
+              render: () => `
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between rounded-xl border border-sky-500/25 bg-sky-500/10 p-3">
+                    <span class="text-xs font-semibold text-sky-200">Date Conflict Prevention &amp; Customer Reservation Form</span>
+                    <span class="font-mono text-[11px] text-sky-300">SQL Date Check</span>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-slate-900/70 p-3.5 text-xs space-y-2">
+                    <div class="grid grid-cols-2 gap-2">
+                      <div class="rounded-lg bg-slate-950 p-2.5 border border-white/10">
+                        <span class="block text-[10px] text-slate-400">Check-In Date</span>
+                        <span class="font-mono text-white">Selected Range Start</span>
+                      </div>
+                      <div class="rounded-lg bg-slate-950 p-2.5 border border-white/10">
+                        <span class="block text-[10px] text-slate-400">Check-Out Date</span>
+                        <span class="font-mono text-white">Selected Range End</span>
+                      </div>
+                    </div>
+                    <p class="text-[11px] text-emerald-300 flex items-center gap-1.5 pt-1">
+                      <span>&#10003;</span> Queries Supabase SQL reservations to ensure zero overlapping dates before confirmation.
+                    </p>
+                  </div>
+                </div>
+              `
+            },
+            {
+              title: "Admin Booking Dashboard",
+              url: "grandluxe.local/admin/reservations",
+              render: () => `
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between rounded-xl border border-indigo-500/25 bg-indigo-500/10 p-3">
+                    <span class="text-xs font-semibold text-indigo-200">Administrator Dashboard &mdash; Reservation Oversight</span>
+                    <span class="font-mono text-[11px] text-indigo-300">Admin View</span>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-slate-900/70 p-3.5 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p class="font-semibold text-white">Guest Reservation Management</p>
+                      <p class="text-[11px] text-slate-400">View active bookings, verify room occupancy status, and manage reservation records.</p>
+                    </div>
+                    <span class="rounded-lg bg-emerald-500/20 px-3 py-1 font-mono text-[11px] text-emerald-300">Synced with Supabase</span>
+                  </div>
+                </div>
+              `
+            }
+          ]
+        }
+      ],
+
+      skills: [
+        {
+          category: "Frontend Development",
+          icon: "layout-template",
+          color: "sky",
+          items: [
+            "Semantic HTML5 & Accessible Markup",
+            "Modern CSS3 & Responsive Layouts",
+            "Interactive Vanilla JavaScript (ES6+)",
+            "Dynamic Filtering, Search & Modals"
+          ]
+        },
+        {
+          category: "Backend Development",
+          icon: "server",
+          color: "indigo",
+          items: [
+            "Python Application Logic",
+            "RESTful API Design with FastAPI",
+            "JWT Authentication & Authorization",
+            "Role-Based Access Control (RBAC)"
+          ]
+        },
+        {
+          category: "Database & Services",
+          icon: "database",
+          color: "emerald",
+          items: [
+            "Relational Schema Design (MySQL)",
+            "SQLAlchemy ORM Modeling",
+            "SQL Queries & Data Integrity",
+            "Supabase Backend & Auth Services"
+          ]
+        },
+        {
+          category: "Software Engineering",
+          icon: "git-merge",
+          color: "amber",
+          items: [
+            "Git Version Control Workflows",
+            "GitHub Repository Collaboration",
+            "File Upload & Validation Handling",
+            "Double-Booking Conflict Prevention"
+          ]
+        }
+      ],
+
+      tools: [
+        { name: "Python", role: "Backend Language", devicon: "devicon-python-plain colored" },
+        { name: "FastAPI", role: "REST API Framework", devicon: "devicon-fastapi-plain colored" },
+        { name: "JavaScript", role: "Frontend Scripting", devicon: "devicon-javascript-plain colored" },
+        { name: "HTML5", role: "Semantic Structure", devicon: "devicon-html5-plain colored" },
+        { name: "CSS3", role: "Responsive Styling", devicon: "devicon-css3-plain colored" },
+        { name: "MySQL", role: "Relational Database", devicon: "devicon-mysql-plain colored" },
+        { name: "SQLAlchemy", role: "Python SQL ORM", devicon: "devicon-sqlalchemy-plain text-rose-400" },
+        { name: "Supabase", role: "BaaS & Postgres SQL", devicon: "devicon-supabase-plain colored" },
+        { name: "Git", role: "Version Control", devicon: "devicon-git-plain colored" },
+        { name: "VS Code & GitHub", role: "IDE & Code Hosting", devicon: "devicon-vscode-plain colored" }
+      ],
+
+      educationAndExperience: [
+        {
+          type: "Education",
+          badge: "Academic Foundation",
+          title: "Software Engineering / Computer Science Studies",
+          organization: "Higher Education Institution &bull; Ethiopia",
+          period: "Current",
+          description:
+            "Building strong theoretical and practical foundations in data structures, relational database management systems, object-oriented programming, web engineering, and software architecture.",
+          highlights: [
+            "Relational Database Systems & SQL",
+            "Web Application Architecture",
+            "Software Engineering Principles"
+          ]
+        },
+        {
+          type: "Project Engineering",
+          badge: "Hands-On Development",
+          title: "Full-Stack Web Application Developer (Portfolio Projects)",
+          organization: "Independent & Academic Engineering Builds",
+          period: "Active",
+          description:
+            "Designed, implemented, and tested end-to-end web applications from database schema modeling through REST API development and responsive client interfaces.",
+          highlights: [
+            "Built Ethiopian Job Portal (FastAPI, MySQL, SQLAlchemy, JWT)",
+            "Built Grand Luxe Hotel Reservation System (Supabase, SQL, JS)",
+            "Focused on real-world workflows ready for internship teams"
+          ]
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * STATE MANAGEMENT
+     * =========================================================================
+     */
+    const appState = {
+      selectedCategory: "All Projects",
+      searchQuery: "",
+      activeModalProjectIndex: 0,
+      activePreviewSlideIndex: 0
+    };
+
+    const FILTER_CATEGORIES = [
+      "All Projects",
+      "Full-Stack Applications",
+      "Frontend Projects",
+      "Backend Projects",
+      "Database Projects"
+    ];
+
+    /**
+     * =========================================================================
+     * UTILITY: TOAST MESSAGE BOX (Never uses alert() or confirm())
+     * =========================================================================
+     */
+    function showToast(title, message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+
+      const borderMap = {
+        info: "border-sky-500/40 bg-slate-900/95 text-sky-100",
+        success: "border-emerald-500/40 bg-slate-900/95 text-emerald-100",
+        warning: "border-amber-500/40 bg-slate-900/95 text-amber-100"
+      };
+
+      toast.className = `pointer-events-auto rounded-2xl border p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 translate-y-2 opacity-0 ${borderMap[type] || borderMap.info}`;
+      toast.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-white">${title}</p>
+            <p class="mt-0.5 text-xs text-slate-300">${message}</p>
+          </div>
+          <button type="button" class="text-slate-400 hover:text-white text-xs font-mono" onclick="this.parentElement.parentElement.remove()">✕</button>
+        </div>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    /**
+     * =========================================================================
+     * HERO: TYPING ANIMATION & LIVE EDITABLE AVAILABILITY STATUS
+     * =========================================================================
+     */
+    function initTypingAnimation() {
+      const target = document.getElementById("typed-role");
+      const roles = portfolioData.profile.typingRoles;
+      let roleIdx = 0;
+      let charIdx = roles[0].length;
+      let isDeleting = true;
+
+      function tick() {
+        const currentWord = roles[roleIdx];
+        if (isDeleting) {
+          charIdx--;
+          target.textContent = currentWord.substring(0, charIdx);
+        } else {
+          charIdx++;
+          target.textContent = currentWord.substring(0, charIdx);
+        }
+
+        let delay = isDeleting ? 45 : 85;
+
+        if (!isDeleting && charIdx === currentWord.length) {
+          delay = 1800;
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          delay = 350;
+        }
+
+        setTimeout(tick, delay);
+      }
+
+      setTimeout(tick, 1800);
+    }
+
+    function initEditableStatus() {
+      const label = document.getElementById("availability-label");
+      const editBtn = document.getElementById("edit-status-btn");
+      const popover = document.getElementById("status-popover");
+      const optionsList = document.getElementById("status-options-list");
+      const customInput = document.getElementById("custom-status-input");
+      const saveCustomBtn = document.getElementById("save-custom-status-btn");
+
+      label.textContent = portfolioData.profile.currentAvailability;
+
+      function renderOptions() {
+        optionsList.innerHTML = portfolioData.profile.availabilityOptions
+          .map(
+            (opt) => `
+            <button type="button" data-status="${opt}" class="status-option-item flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
+              portfolioData.profile.currentAvailability === opt
+                ? "bg-emerald-500/20 font-semibold text-emerald-300"
+                : "text-slate-300 hover:bg-white/5 hover:text-white"
+            }">
+              <span>${opt}</span>
+              ${portfolioData.profile.currentAvailability === opt ? '<span class="text-emerald-400">&#10003;</span>' : ""}
+            </button>
+          `
+          )
+          .join("");
+
+        optionsList.querySelectorAll(".status-option-item").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const chosen = btn.getAttribute("data-status");
+            portfolioData.profile.currentAvailability = chosen;
+            label.textContent = chosen;
+            renderOptions();
+            popover.classList.add("hidden");
+            showToast("Availability Updated", `Status set to "${chosen}"`, "success");
+          });
+        });
+      }
+
+      renderOptions();
+
+      editBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        popover.classList.toggle("hidden");
+      });
+
+      saveCustomBtn.addEventListener("click", () => {
+        const val = customInput.value.trim();
+        if (!val) return;
+        portfolioData.profile.currentAvailability = val;
+        if (!portfolioData.profile.availabilityOptions.includes(val)) {
+          portfolioData.profile.availabilityOptions.unshift(val);
+        }
+        label.textContent = val;
+        customInput.value = "";
+        renderOptions();
+        popover.classList.add("hidden");
+        showToast("Custom Status Active", `Updated to "${val}"`, "success");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!popover.contains(e.target) && e.target !== editBtn) {
+          popover.classList.add("hidden");
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * DEVELOPER STATUS DASHBOARD RENDERER
+     * =========================================================================
+     */
+    function renderStatusDashboard() {
+      const { dashboardStatus, projects } = portfolioData;
+
+      document.getElementById("dash-role").textContent = dashboardStatus.role;
+      document.getElementById("dash-focus").textContent = dashboardStatus.currentFocus;
+
+      // Dynamically calculated from actual portfolio project records
+      document.getElementById("dash-project-count").textContent = projects.length;
+
+      // Main Programming Languages
+      const langContainer = document.getElementById("dash-languages");
+      langContainer.innerHTML = dashboardStatus.mainLanguages
+        .map(
+          (lang) => `
+          <span class="inline-flex items-center gap-1.5 rounded-xl border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 font-mono text-xs font-medium text-sky-200">
+            <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+            ${lang}
+          </span>
+        `
+        )
+        .join("");
+
+      // Active Technologies
+      const techContainer = document.getElementById("dash-technologies");
+      techContainer.innerHTML = dashboardStatus.activeTechnologies
+        .map(
+          (tech) => `
+          <span class="rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 font-mono text-xs text-slate-200">
+            ${tech}
+          </span>
+        `
+        )
+        .join("");
+
+      // Portfolio Project Highlights (clickable pills that open project modal)
+      const highlightsContainer = document.getElementById("dash-project-highlights");
+      highlightsContainer.innerHTML = projects
+        .map(
+          (proj, idx) => `
+          <button type="button" onclick="openProjectModal(${idx})" class="flex w-full items-center justify-between rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-left text-xs transition hover:border-sky-400/40 hover:bg-sky-500/10">
+            <span class="font-semibold text-slate-200">${proj.name}</span>
+            <span class="font-mono text-[11px] text-sky-400">Inspect &rarr;</span>
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    /**
+     * =========================================================================
+     * FEATURED PROJECTS: FILTERING, SEARCHING & CARD RENDERING
+     * =========================================================================
+     */
+    function renderFilterButtons() {
+      const bar = document.getElementById("project-filter-bar");
+      bar.innerHTML = FILTER_CATEGORIES.map((category) => {
+        const count =
+          category === "All Projects"
+            ? portfolioData.projects.length
+            : portfolioData.projects.filter((p) => p.categories.includes(category)).length;
+
+        const isActive = appState.selectedCategory === category;
+
+        return `
+          <button
+            type="button"
+            data-category="${category}"
+            class="filter-pill inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+              isActive
+                ? "bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/20"
+                : "border border-white/10 bg-slate-900/70 text-slate-300 hover:border-sky-400/35 hover:text-white"
+            }"
+          >
+            <span>${category}</span>
+            <span class="rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
+              isActive ? "bg-black/25 text-white" : "bg-white/5 text-slate-400"
+            }">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      bar.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.selectedCategory = btn.getAttribute("data-category");
+          renderFilterButtons();
+          renderProjectsGrid();
+        });
+      });
+    }
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById("projects-grid");
+      const emptyState = document.getElementById("projects-empty-state");
+      const query = appState.searchQuery.trim().toLowerCase();
+
+      const filtered = portfolioData.projects
+        .map((project, originalIndex) => ({ project, originalIndex }))
+        .filter(({ project }) => {
+          const matchesCategory =
+            appState.selectedCategory === "All Projects" ||
+            project.categories.includes(appState.selectedCategory);
+
+          if (!matchesCategory) return false;
+          if (!query) return true;
+
+          const haystack = [
+            project.name,
+            project.shortDescription,
+            project.fullDescription,
+            ...project.categories,
+            ...project.allTechTags,
+            ...project.features
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          return haystack.includes(query);
+        });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered
+        .map(({ project, originalIndex }) => {
+          const iconBg =
+            project.accentColor === "indigo"
+              ? "from-indigo-500/20 to-purple-500/20 text-indigo-300 border-indigo-400/30"
+              : "from-sky-500/20 to-emerald-500/20 text-sky-300 border-sky-400/30";
+
+          return `
+            <article
+              onclick="openProjectModal(${originalIndex})"
+              role="button"
+              tabindex="0"
+              aria-label="Open details for ${project.name}"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal(${originalIndex});}"
+              class="glass-card project-card-hover group relative flex cursor-pointer flex-col justify-between rounded-3xl p-6 sm:p-7 focus:outline-none focus:ring-2 focus:ring-sky-400"
+            >
+              <div>
+                <!-- Top Row: Project Icon + Category Pill -->
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border bg-gradient-to-br ${iconBg} transition-transform duration-300 group-hover:scale-105">
+                    <i data-lucide="${project.icon}" class="h-7 w-7"></i>
+                  </div>
+
+                  <div class="flex flex-wrap justify-end gap-1.5">
+                    ${project.categories
+                      .slice(0, 2)
+                      .map(
+                        (cat) =>
+                          `<span class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300">${cat}</span>`
+                      )
+                      .join("")}
+                  </div>
+                </div>
+
+                <!-- Project Title & Description -->
+                <div class="mt-5">
+                  <h3 class="text-xl font-bold text-white transition-colors group-hover:text-sky-300">
+                    ${project.name}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                    ${project.shortDescription}
+                  </p>
+                </div>
+
+                <!-- Key Features Snapshot -->
+                <div class="mt-5">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Core Capabilities</p>
+                  <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    ${project.features
+                      .slice(0, 6)
+                      .map(
+                        (feat) => `
+                        <div class="flex items-center gap-2 text-xs text-slate-300">
+                          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+                          <span class="truncate">${feat}</span>
+                        </div>
+                      `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Row: Tech Stack Badges & View Details CTA -->
+              <div class="mt-6 border-t border-white/10 pt-5">
+                <div class="flex flex-wrap gap-1.5">
+                  ${project.allTechTags
+                    .map(
+                      (tech) =>
+                        `<span class="rounded-lg border border-white/10 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">${tech}</span>`
+                    )
+                    .join("")}
+                </div>
+
+                <div class="mt-5 flex items-center justify-between">
+                  <span class="font-mono text-xs text-slate-400">Click card to inspect architecture</span>
+                  <span class="inline-flex items-center gap-1.5 rounded-xl bg-sky-500/15 px-4 py-2 text-xs font-semibold text-sky-300 ring-1 ring-sky-400/30 transition group-hover:bg-sky-500 group-hover:text-slate-950">
+                    <span>View Details</span>
+                    <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * INTERACTIVE PROJECT DETAIL MODAL
+     * =========================================================================
+     */
+    function openProjectModal(projectIndex) {
+      appState.activeModalProjectIndex = projectIndex;
+      appState.activePreviewSlideIndex = 0;
+
+      const modal = document.getElementById("project-modal");
+      renderModalContent();
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("modal-body-scroll").scrollTop = 0;
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("project-modal");
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function renderModalContent() {
+      const total = portfolioData.projects.length;
+      const idx = appState.activeModalProjectIndex;
+      const project = portfolioData.projects[idx];
+
+      document.getElementById("modal-project-index").textContent = `PROJECT 0${idx + 1} / 0${total}`;
+      document.getElementById("modal-project-title").textContent = project.name;
+      document.getElementById("modal-project-icon").innerHTML = `<i data-lucide="${project.icon}" class="h-5 w-5"></i>`;
+
+      // Categories
+      document.getElementById("modal-categories").innerHTML = project.categories
+        .map(
+          (cat) =>
+            `<span class="rounded-lg border border-sky-400/25 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300">${cat}</span>`
+        )
+        .join("");
+
+      // GitHub & Live Links (honest handling if placeholder)
+      const ghBtn = document.getElementById("modal-github-btn");
+      const ghLabel = document.getElementById("modal-github-label");
+      if (project.githubUrl) {
+        ghBtn.href = project.githubUrl;
+        ghLabel.textContent = "GitHub Repository";
+        ghBtn.onclick = null;
+      } else {
+        ghBtn.href = "#github-activity";
+        ghLabel.textContent = "GitHub Repo (Placeholder)";
+        ghBtn.onclick = (e) => {
+          e.preventDefault();
+          showToast(
+            "Repository Link Pending",
+            `Configure githubUrl for "${project.name}" inside portfolioData to enable direct external launch.`,
+            "info"
+          );
+        };
+      }
+
+      const liveBtn = document.getElementById("modal-live-btn");
+      const liveLabel = document.getElementById("modal-live-label");
+      if (project.liveUrl) {
+        liveBtn.href = project.liveUrl;
+        liveLabel.textContent = "Live Demonstration";
+        liveBtn.onclick = null;
+      } else {
+        liveBtn.href = "#";
+        liveLabel.textContent = "Live Demo (Pending)";
+        liveBtn.onclick = (e) => {
+          e.preventDefault();
+          showToast(
+            "Live Deployment Pending",
+            `Use the Interactive Interface Previews above to explore "${project.name}" screens.`,
+            "info"
+          );
+        };
+      }
+
+      // Narrative Sections
+      document.getElementById("modal-full-description").textContent = project.fullDescription;
+      document.getElementById("modal-objectives").textContent = project.objectives;
+      document.getElementById("modal-problem").textContent = project.problemSolved;
+      document.getElementById("modal-contributions").textContent = project.contributions;
+      document.getElementById("modal-implementation").textContent = project.implementationDetails;
+
+      // Main Functionalities
+      document.getElementById("modal-features-list").innerHTML = project.features
+        .map(
+          (feat) => `
+          <li class="flex items-start gap-2 rounded-xl border border-white/5 bg-white/[0.02] p-2.5">
+            <span class="mt-0.5 text-emerald-400 font-bold">&#10003;</span>
+            <span>${feat}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      // Technology Breakdown (Renders ONLY the technology groups defined for this project)
+      const techContainer = document.getElementById("modal-tech-breakdown");
+      const techEntries = Object.entries(project.techStack);
+      techContainer.className = `mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-${Math.min(
+        techEntries.length,
+        4
+      )}`;
+
+      techContainer.innerHTML = techEntries
+        .map(
+          ([groupName, items]) => `
+          <div class="rounded-xl border border-white/10 bg-slate-900/80 p-4">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-400">${groupName}</p>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${items
+                .map(
+                  (item) => `
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-950 px-2.5 py-1 font-mono text-xs text-slate-200">
+                    ${getTechIconHtml(item)}
+                    <span>${item}</span>
+                  </span>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      renderModalPreviewSlide();
+      lucide.createIcons();
+    }
+
+    function renderModalPreviewSlide() {
+      const project = portfolioData.projects[appState.activeModalProjectIndex];
+      const slideIdx = appState.activePreviewSlideIndex;
+      const slide = project.previews[slideIdx];
+
+      document.getElementById("modal-preview-url").textContent = slide.url;
+      document.getElementById("modal-preview-caption-badge").textContent = `Screen ${slideIdx + 1}/${
+        project.previews.length
+      }`;
+      document.getElementById("modal-preview-stage").innerHTML = slide.render();
+
+      const tabs = document.getElementById("modal-preview-tabs");
+      tabs.innerHTML = project.previews
+        .map(
+          (s, i) => `
+          <button
+            type="button"
+            onclick="selectPreviewSlide(${i})"
+            class="rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              i === slideIdx
+                ? "bg-sky-500 text-slate-950 font-semibold"
+                : "border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+            }"
+          >
+            ${s.title}
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    function selectPreviewSlide(slideIdx) {
+      appState.activePreviewSlideIndex = slideIdx;
+      renderModalPreviewSlide();
+    }
+
+    function getTechIconHtml(techName) {
+      const map = {
+        HTML5: '<i class="devicon-html5-plain colored text-sm"></i>',
+        CSS3: '<i class="devicon-css3-plain colored text-sm"></i>',
+        JavaScript: '<i class="devicon-javascript-plain colored text-sm"></i>',
+        Python: '<i class="devicon-python-plain colored text-sm"></i>',
+        FastAPI: '<i class="devicon-fastapi-plain colored text-sm"></i>',
+        MySQL: '<i class="devicon-mysql-plain colored text-sm"></i>',
+        SQLAlchemy: '<i class="devicon-sqlalchemy-plain text-rose-400 text-sm"></i>',
+        Supabase: '<i class="devicon-supabase-plain colored text-sm"></i>',
+        SQL: '<i class="devicon-postgresql-plain colored text-sm"></i>',
+        JWT: '<span class="text-amber-400 font-bold text-[10px]">JWT</span>',
+        "VS Code": '<i class="devicon-vscode-plain colored text-sm"></i>',
+        Git: '<i class="devicon-git-plain colored text-sm"></i>',
+        GitHub: '<i class="devicon-github-original text-white text-sm"></i>',
+        Render: '<span class="text-emerald-400 font-bold text-[10px]">&#9670;</span>'
+      };
+      return map[techName] || '<span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>';
+    }
+
+    /**
+     * =========================================================================
+     * SKILLS, TOOLS, EDUCATION & GITHUB ACTIVITY RENDERERS
+     * =========================================================================
+     */
+    function renderSkillsSection() {
+      const grid = document.getElementById("skills-grid");
+      const colorAccent = {
+        sky: "text-sky-400 bg-sky-500/15",
+        indigo: "text-indigo-400 bg-indigo-500/15",
+        emerald: "text-emerald-400 bg-emerald-500/15",
+        amber: "text-amber-400 bg-amber-500/15"
+      };
+
+      grid.innerHTML = portfolioData.skills
+        .map(
+          (skillGroup) => `
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl ${colorAccent[skillGroup.color] || colorAccent.sky}">
+                <i data-lucide="${skillGroup.icon}" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-white">${skillGroup.category}</h3>
+            </div>
+            <ul class="mt-4 space-y-2.5">
+              ${skillGroup.items
+                .map(
+                  (item) => `
+                  <li class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span>
+                    <span>${item}</span>
+                  </li>
+                `
+                )
+                .join("")}
+            </ul>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderToolsSection() {
+      const grid = document.getElementById("tools-grid");
+      grid.innerHTML = portfolioData.tools
+        .map(
+          (tool) => `
+          <div class="glass-card flex items-center gap-3.5 rounded-2xl p-4">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-slate-950/80 text-2xl">
+              <i class="${tool.devicon}"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="truncate text-sm font-bold text-white">${tool.name}</p>
+              <p class="truncate text-[11px] text-slate-400">${tool.role}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderEducationSection() {
+      const container = document.getElementById("education-timeline");
+      container.innerHTML = portfolioData.educationAndExperience
+        .map(
+          (entry) => `
+          <div class="glass-card rounded-3xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-sky-300">
+                ${entry.badge}
+              </span>
+              <span class="font-mono text-xs text-slate-400">${entry.period}</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-white">${entry.title}</h3>
+            <p class="mt-1 text-xs font-medium text-indigo-300">${entry.organization}</p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">${entry.description}</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              ${entry.highlights
+                .map(
+                  (h) =>
+                    `<span class="rounded-lg border border-white/10 bg-slate-950/70 px-2.5 py-1 text-xs text-slate-300">${h}</span>`
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    /**
+     * =========================================================================
+     * GITHUB ACTIVITY: REAL API SYNC OR HONEST PLACEHOLDER STATE
+     * =========================================================================
+     */
+    async function loadGitHubData(username) {
+      const area = document.getElementById("github-content-area");
+      const dashRepoCount = document.getElementById("dash-repo-count");
+      const dashRepoStatus = document.getElementById("dash-repo-status");
+
+      if (!username) {
+        dashRepoCount.textContent = "—";
+        dashRepoStatus.textContent = "Pending GitHub handle";
+
+        area.innerHTML = `
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            ${portfolioData.projects
+              .map(
+                (p) => `
+                <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-white">${p.id}</span>
+                    <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-300">Repo Link Placeholder</span>
+                  </div>
+                  <p class="mt-2 text-xs text-slate-400">${p.shortDescription}</p>
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    ${p.allTechTags
+                      .slice(0, 4)
+                      .map((t) => `<span class="rounded bg-white/5 px-2 py-0.5 font-mono text-[10px] text-slate-300">${t}</span>`)
+                      .join("")}
+                  </div>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+          <p class="mt-4 text-center font-mono text-xs text-slate-400">
+            No GitHub username configured yet. Enter a GitHub username above to retrieve real public repository counts and repositories.
+          </p>
+        `;
+        return;
+      }
+
+      area.innerHTML = `
+        <div class="py-8 text-center font-mono text-xs text-sky-300">
+          Fetching public GitHub profile and repositories for @${username}...
+        </div>
+      `;
+
+      try {
+        const [userRes, reposRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${encodeURIComponent(username)}`),
+          fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=6`)
+        ]);
+
+        if (!userRes.ok) {
+          throw new Error("GitHub user not found or API rate limit reached.");
+        }
+
+        const userData = await userRes.json();
+        const reposData = await reposRes.json();
+
+        dashRepoCount.textContent = userData.public_repos ?? 0;
+        dashRepoStatus.textContent = `@${userData.login}`;
+
+        if (!Array.isArray(reposData) || reposData.length === 0) {
+          area.innerHTML = `<p class="text-xs text-slate-400">Connected to @${userData.login} (${userData.public_repos} public repositories).</p>`;
+          return;
+        }
+
+        area.innerHTML = `
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+            <span>Connected to <strong class="text-white">@${userData.login}</strong> &bull; <strong class="text-emerald-400">${userData.public_repos}</strong> public repositories</span>
+            <a href="${userData.html_url}" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Open GitHub Profile &rarr;</a>
+          </div>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            ${reposData
+              .map(
+                (repo) => `
+                <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-white/10 bg-slate-950/70 p-4 transition hover:border-sky-400/40">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="truncate font-mono text-xs font-bold text-sky-300">${repo.name}</span>
+                    <span class="font-mono text-[10px] text-slate-400">&#9733; ${repo.stargazers_count}</span>
+                  </div>
+                  <p class="mt-2 line-clamp-2 text-xs text-slate-400">${repo.description || "Repository hosted on GitHub."}</p>
+                  <div class="mt-3 flex items-center justify-between font-mono text-[10px] text-slate-500">
+                    <span>${repo.language || "Code"}</span>
+                    <span>Updated ${new Date(repo.updated_at).toLocaleDateString()}</span>
+                  </div>
+                </a>
+              `
+              )
+              .join("")}
+          </div>
+        `;
+      } catch (err) {
+        dashRepoCount.textContent = "—";
+        dashRepoStatus.textContent = "Sync unavailable";
+        area.innerHTML = `
+          <div class="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200">
+            Could not fetch GitHub data for "@${username}". Please verify the username and try again.
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * DOWNLOADABLE CV GENERATOR (Strictly Grounded in Accurate Portfolio Data)
+     * =========================================================================
+     */
+    function generateAndDownloadCV() {
+      const { profile, dashboardStatus, projects, skills } = portfolioData;
+      const cvLines = [
+        "====================================================================",
+        `${profile.name.toUpperCase()} — ${profile.title.toUpperCase()}`,
+        `Location: ${profile.location} | Status: ${profile.currentAvailability}`,
+        `Email: ${profile.links.email}`,
+        "====================================================================",
+        "",
+        "PROFESSIONAL SUMMARY",
+        "--------------------",
+        profile.shortIntro,
+        profile.developmentSummary,
+        "",
+        "CORE LANGUAGES & TECHNOLOGIES",
+        "-----------------------------",
+        `Languages: ${dashboardStatus.mainLanguages.join(", ")}`,
+        `Technologies: ${dashboardStatus.activeTechnologies.join(", ")}`,
+        "",
+        "FEATURED SOFTWARE PROJECTS",
+        "--------------------------",
+        ...projects.flatMap((p, i) => [
+          `${i + 1}. ${p.name}`,
+          `   Overview: ${p.shortDescription}`,
+          `   Contributions: ${p.contributions}`,
+          `   Technologies: ${p.allTechTags.join(", ")}`,
+          `   Key Features: ${p.features.join(" | ")}`,
+          ""
+        ]),
+        "TECHNICAL COMPETENCIES",
+        "----------------------",
+        ...skills.map((s) => `* ${s.category}: ${s.items.join(", ")}`)
+      ].join("\n");
+
+      const blob = new Blob([cvLines], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Elesabet_Degu_Software_Developer_CV.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(
+        "CV Summary Downloaded",
+        "Generated directly from verified portfolio data without fabricated claims.",
+        "success"
+      );
+    }
+
+    /**
+     * =========================================================================
+     * EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+      // Initialize Hero & Dashboard
+      initTypingAnimation();
+      initEditableStatus();
+      renderStatusDashboard();
+
+      // Initialize Projects Showcase
+      renderFilterButtons();
+      renderProjectsGrid();
+
+      // Initialize Skills, Tools, Education & GitHub
+      renderSkillsSection();
+      renderToolsSection();
+      renderEducationSection();
+      loadGitHubData(portfolioData.profile.links.githubUsername);
+
+      // Search Input Listeners
+      const searchInput = document.getElementById("project-search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+
+      searchInput.addEventListener("input", (e) => {
+        appState.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", !appState.searchQuery);
+        renderProjectsGrid();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        appState.searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderProjectsGrid();
+      });
+
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        appState.selectedCategory = "All Projects";
+        appState.searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderFilterButtons();
+        renderProjectsGrid();
+      });
+
+      // Modal Controls
+      const modal = document.getElementById("project-modal");
+      document.getElementById("modal-close-btn").addEventListener("click", closeProjectModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+
+      document.getElementById("modal-prev-btn").addEventListener("click", () => {
+        const total = portfolioData.projects.length;
+        appState.activeModalProjectIndex = (appState.activeModalProjectIndex - 1 + total) % total;
+        appState.activePreviewSlideIndex = 0;
+        renderModalContent();
+      });
+
+      document.getElementById("modal-next-btn").addEventListener("click", () => {
+        const total = portfolioData.projects.length;
+        appState.activeModalProjectIndex = (appState.activeModalProjectIndex + 1) % total;
+        appState.activePreviewSlideIndex = 0;
+        renderModalContent();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+          closeProjectModal();
+        }
+      });
+
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Local Profile Image Preview Uploader
+      document.getElementById("profile-photo-input").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const img = document.getElementById("profile-uploaded-img");
+          const placeholder = document.getElementById("profile-placeholder-graphic");
+          img.src = evt.target.result;
+          img.classList.remove("hidden");
+          placeholder.classList.add("hidden");
+          showToast("Profile Photo Previewed", "Your selected photo is displayed in the hero card.", "success");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Download CV Button
+      document.getElementById("download-cv-btn").addEventListener("click", generateAndDownloadCV);
+
+      // Placeholder Link Feedback (GitHub / LinkedIn)
+      document.querySelectorAll(".external-placeholder-link").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          const type = el.getAttribute("data-placeholder-type");
+          const url = type === "github" ? portfolioData.profile.links.githubUrl : portfolioData.profile.links.linkedinUrl;
+          if (!url) {
+            if (type === "linkedin") e.preventDefault();
+            showToast(
+              `${type === "github" ? "GitHub" : "LinkedIn"} Profile Placeholder`,
+              `Add your actual ${type} URL in portfolioData.profile.links to activate direct external navigation.`,
+              "info"
+            );
+          }
+        });
+      });
+
+      // GitHub Sync Form
+      document.getElementById("github-sync-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const username = document.getElementById("github-username-input").value.trim();
+        portfolioData.profile.links.githubUsername = username;
+        loadGitHubData(username);
+      });
+
+      // Copy Email Address (Uses execCommand fallback for iFrame safety)
+      document.getElementById("copy-email-btn").addEventListener("click", () => {
+        const emailText = portfolioData.profile.links.email;
+        const tempInput = document.createElement("input");
+        tempInput.value = emailText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast("Email Copied", `${emailText} copied to clipboard.`, "success");
+      });
+
+      // Contact Form Handler
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("sender-name").value.trim();
+        const subject = document.getElementById("sender-subject").value.trim();
+        const message = document.getElementById("sender-message").value.trim();
+        const mailto = `mailto:${portfolioData.profile.links.email}?subject=${encodeURIComponent(
+          subject
+        )}&body=${encodeURIComponent(`From: ${name}\n\n${message}`)}`;
+
+        showToast(
+          "Message Prepared",
+          "Opening your default mail client with your formatted inquiry.",
+          "success"
+        );
+        window.location.href = mailto;
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
