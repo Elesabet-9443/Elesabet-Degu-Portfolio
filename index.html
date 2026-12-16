@@ -774,7 +774,7 @@
               <textarea id="sender-message" rows="4" required placeholder="Hello Elesabet, I reviewed your portfolio projects..." class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"></textarea>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <span class="text-xs text-slate-400">Drafts directly to your email client or copies message.</span>
+              <span class="text-xs text-slate-400">Opens a pre-filled Gmail message so you can review and send it.</span>
               <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:from-sky-400 hover:to-indigo-500">
                 <i data-lucide="send" class="h-4 w-4"></i>
                 <span>Prepare Message</span>
@@ -2240,6 +2240,40 @@
      * =========================================================================
      */
     document.addEventListener("DOMContentLoaded", () => {
+      // Contact form is registered first so unrelated page initialization cannot prevent it.
+      const contactForm = document.getElementById("contact-form");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const name = document.getElementById("sender-name").value.trim();
+          const senderEmail = document.getElementById("sender-email").value.trim();
+          const subject = document.getElementById("sender-subject").value.trim();
+          const message = document.getElementById("sender-message").value.trim();
+          const recipient = "elesabetdegu@gmail.com";
+
+          if (!name || !senderEmail || !subject || !message) {
+            alert("Please complete all four fields before preparing your message.");
+            return;
+          }
+
+          const body = `Hello Elesabet,\n\n${message}\n\nBest regards,\n${name}\nReply email: ${senderEmail}`;
+          const gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1"
+            + "&to=" + encodeURIComponent(recipient)
+            + "&su=" + encodeURIComponent(subject)
+            + "&body=" + encodeURIComponent(body);
+
+          // Open the tab directly during the user click to avoid popup-blocker timing issues.
+          const mailTab = window.open("about:blank", "_blank");
+          if (mailTab) {
+            mailTab.location.href = gmailUrl;
+          } else {
+            // If popups are blocked, use the current tab instead of silently failing.
+            window.location.assign(gmailUrl);
+          }
+        });
+      }
+
       document.getElementById("footer-year").textContent = new Date().getFullYear();
 
       // Initialize Hero & Dashboard
@@ -2375,23 +2409,6 @@
         showToast("Email Copied", `${emailText} copied to clipboard.`, "success");
       });
 
-      // Contact Form Handler
-      document.getElementById("contact-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("sender-name").value.trim();
-        const subject = document.getElementById("sender-subject").value.trim();
-        const message = document.getElementById("sender-message").value.trim();
-        const mailto = `mailto:${portfolioData.profile.links.email}?subject=${encodeURIComponent(
-          subject
-        )}&body=${encodeURIComponent(`From: ${name}\n\n${message}`)}`;
-
-        showToast(
-          "Message Prepared",
-          "Opening your default mail client with your formatted inquiry.",
-          "success"
-        );
-        window.location.href = mailto;
-      });
 
       lucide.createIcons();
     });
