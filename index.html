@@ -150,6 +150,23 @@
       background: #334155;
     }
   </style>
+
+<style>
+/* Portfolio Admin Panel */
+#portfolio-admin-open{position:fixed;right:22px;bottom:22px;z-index:90;border:1px solid rgba(56,189,248,.45);background:linear-gradient(135deg,#0ea5e9,#4f46e5);color:white;padding:12px 17px;border-radius:14px;font-weight:800;box-shadow:0 12px 35px #020617aa}
+#portfolio-admin-overlay{display:none;position:fixed;inset:0;z-index:120;background:rgba(2,6,23,.88);backdrop-filter:blur(10px);overflow-y:auto;padding:22px}
+#portfolio-admin-overlay.open{display:block}
+.pa-panel{max-width:920px;margin:28px auto;background:#0f172a;border:1px solid #334155;border-radius:22px;padding:24px;color:#e2e8f0;box-shadow:0 25px 80px #0009}
+.pa-input{width:100%;background:#020617;border:1px solid #334155;border-radius:10px;padding:11px 13px;color:#f8fafc;outline:none}
+.pa-input:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #38bdf833}
+.pa-label{display:block;font-size:12px;color:#cbd5e1;margin:0 0 6px;font-weight:700}
+.pa-btn{border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800}
+.pa-primary{background:linear-gradient(135deg,#0ea5e9,#4f46e5);color:white}
+.pa-secondary{background:#1e293b;color:#e2e8f0;border:1px solid #475569}
+.pa-project{border:1px solid #334155;background:#111c31;border-radius:14px;padding:13px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+@media(max-width:640px){.pa-panel{padding:16px;margin:8px auto}#portfolio-admin-open{right:12px;bottom:12px}}
+</style>
+
 </head>
 <body class="bg-grid-pattern antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
@@ -2413,5 +2430,120 @@
       lucide.createIcons();
     });
   </script>
+
+<button id="portfolio-admin-open" type="button" aria-label="Open portfolio admin"><i data-lucide="shield-check" class="inline w-4 h-4 mr-1"></i> Admin</button>
+<div id="portfolio-admin-overlay" aria-hidden="true">
+  <section class="pa-panel">
+    <div class="flex items-start justify-between gap-4 mb-6">
+      <div><p class="text-xs uppercase tracking-widest text-sky-400 font-mono">Portfolio control center</p><h2 class="text-2xl font-black text-white mt-1">Admin Dashboard</h2><p class="text-xs text-slate-400 mt-2">Add and manage projects in this browser.</p></div>
+      <button id="pa-close" class="pa-btn pa-secondary" type="button">Close ✕</button>
+    </div>
+    <div id="pa-login" class="max-w-md mx-auto py-8">
+      <h3 class="text-lg font-bold text-white mb-2">Admin access</h3>
+      <p class="text-sm text-slate-400 mb-4">Enter your admin PIN to continue.</p>
+      <form id="pa-login-form" class="space-y-3"><input id="pa-pin" class="pa-input" type="password" placeholder="Admin PIN" autocomplete="current-password" required><button class="pa-btn pa-primary w-full" type="submit">Unlock dashboard</button><p id="pa-login-error" class="text-sm text-rose-300" aria-live="polite"></p></form>
+    </div>
+    <div id="pa-dashboard" class="hidden">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+        <div class="rounded-xl bg-slate-800 p-4"><p class="text-xs text-slate-400">Total projects</p><p id="pa-total" class="text-2xl font-black text-white">0</p></div>
+        <div class="rounded-xl bg-slate-800 p-4"><p class="text-xs text-slate-400">Added here</p><p id="pa-added" class="text-2xl font-black text-white">0</p></div>
+        <div class="rounded-xl bg-slate-800 p-4 col-span-2 md:col-span-1"><p class="text-xs text-slate-400">Published additions</p><p id="pa-published" class="text-2xl font-black text-white">0</p></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <form id="pa-project-form" class="space-y-3">
+          <h3 class="text-lg font-bold text-white" id="pa-form-heading">Add a new project</h3>
+          <input type="hidden" id="pa-edit-id">
+          <div><label class="pa-label" for="pa-title">Project title *</label><input id="pa-title" class="pa-input" required maxlength="90" placeholder="e.g. Travel Booking App"></div>
+          <div><label class="pa-label" for="pa-description">Short description *</label><textarea id="pa-description" class="pa-input" rows="3" required maxlength="500" placeholder="What does the project do?"></textarea></div>
+          <div><label class="pa-label" for="pa-category">Category</label><select id="pa-category" class="pa-input"><option>Full-Stack Applications</option><option>Frontend Projects</option><option>Backend Projects</option><option>Database Projects</option></select></div>
+          <div><label class="pa-label" for="pa-tech">Technologies (comma separated)</label><input id="pa-tech" class="pa-input" placeholder="HTML, CSS, JavaScript, FastAPI"></div>
+          <div><label class="pa-label" for="pa-github">GitHub repository URL</label><input id="pa-github" class="pa-input" type="url" placeholder="https://github.com/username/project"></div>
+          <div><label class="pa-label" for="pa-live">Live demo URL</label><input id="pa-live" class="pa-input" type="url" placeholder="https://your-project.example"></div>
+          <div><label class="pa-label" for="pa-image">Project image URL (optional)</label><input id="pa-image" class="pa-input" type="url" placeholder="https://..."></div>
+          <label class="flex items-center gap-2 text-sm text-slate-300"><input id="pa-is-published" type="checkbox" checked> Publish this project in the public project list</label>
+          <div class="flex flex-wrap gap-2"><button class="pa-btn pa-primary" type="submit" id="pa-save-project">Save project</button><button class="pa-btn pa-secondary" type="button" id="pa-cancel-edit">Clear form</button></div>
+          <p id="pa-form-message" class="text-xs text-emerald-300" aria-live="polite"></p>
+        </form>
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-3"><h3 class="text-lg font-bold text-white">Manage added projects</h3><button id="pa-export" type="button" class="pa-btn pa-secondary">Export JSON</button></div>
+          <div id="pa-project-list" class="space-y-2"><p class="text-sm text-slate-400">No projects added yet.</p></div>
+          <p class="text-xs text-amber-200/90 mt-4">Important: this GitHub Pages version saves additions only in this browser's local storage. It does not securely authenticate an administrator or publish changes to other visitors. See the deployment note below.</p>
+        </div>
+      </div>
+      <div class="flex justify-end mt-6"><button id="pa-logout" class="pa-btn pa-secondary" type="button">Log out</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  // DEMO ONLY: client-side PIN is visible in page source. Replace it for local testing;
+  // use a real backend authentication service before treating this as a secure admin area.
+  const ADMIN_PIN = "ChangeMe2026!";
+  const STORAGE_KEY = "elesabetPortfolioAddedProjectsV1";
+  const $ = (id) => document.getElementById(id);
+  let additions = [];
+  let unlocked = false;
+  try { additions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); if (!Array.isArray(additions)) additions = []; } catch (_) { additions = []; }
+
+  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(additions)); }
+  function safeUrl(value) { try { const u = new URL(value); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch (_) { return ""; } }
+  function refreshPublicProjects() {
+    if (typeof portfolioData === "undefined") return;
+    const existingIds = new Set(portfolioData.projects.map(p => p.id));
+    additions.filter(p => p.published).forEach(p => { if (!existingIds.has(p.id)) portfolioData.projects.push(p); });
+    if (typeof renderProjectsGrid === "function") renderProjectsGrid();
+  }
+  function updateDashboard() {
+    $("pa-total").textContent = String((portfolioData?.projects?.length || 0));
+    $("pa-added").textContent = String(additions.length);
+    $("pa-published").textContent = String(additions.filter(p => p.published).length);
+    const list = $("pa-project-list");
+    if (!additions.length) { list.innerHTML = '<p class="text-sm text-slate-400">No projects added yet. Use the form to add your first project.</p>'; return; }
+    list.innerHTML = additions.map(p => `<article class="pa-project"><div class="min-w-0"><p class="font-bold text-sm text-white truncate"></p><p class="text-xs text-slate-400 mt-1"></p></div><div class="flex gap-1 shrink-0"><button type="button" class="pa-btn pa-secondary" data-edit="${p.id}">Edit</button><button type="button" class="pa-btn pa-secondary" data-delete="${p.id}">Delete</button></div></article>`).join("");
+    [...list.querySelectorAll("article")].forEach((el,i) => { el.querySelector("p").textContent = additions[i].name; el.querySelectorAll("p")[1].textContent = (additions[i].published ? "Published" : "Draft") + " · " + additions[i].allTechTags.join(", "); });
+    list.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => editProject(btn.dataset.edit)));
+    list.querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", () => deleteProject(btn.dataset.delete)));
+  }
+  function resetForm() { $("pa-project-form").reset(); $("pa-edit-id").value = ""; $("pa-is-published").checked = true; $("pa-form-heading").textContent = "Add a new project"; $("pa-save-project").textContent = "Save project"; }
+  function editProject(id) {
+    const p = additions.find(x => x.id === id); if (!p) return;
+    $("pa-edit-id").value = p.id; $("pa-title").value = p.name; $("pa-description").value = p.shortDescription;
+    $("pa-category").value = p.categories[0] || "Full-Stack Applications"; $("pa-tech").value = p.allTechTags.join(", ");
+    $("pa-github").value = p.githubUrl || ""; $("pa-live").value = p.liveUrl || ""; $("pa-image").value = p.imageUrl || "";
+    $("pa-is-published").checked = !!p.published; $("pa-form-heading").textContent = "Edit project"; $("pa-save-project").textContent = "Update project";
+    $("pa-project-form").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function deleteProject(id) {
+    if (!window.confirm("Delete this added project?")) return;
+    additions = additions.filter(p => p.id !== id); save();
+    if (typeof portfolioData !== "undefined") portfolioData.projects = portfolioData.projects.filter(p => p.id !== id);
+    if (typeof renderProjectsGrid === "function") renderProjectsGrid(); updateDashboard();
+  }
+  $("portfolio-admin-open").addEventListener("click", () => { $("portfolio-admin-overlay").classList.add("open"); $("portfolio-admin-overlay").setAttribute("aria-hidden","false"); $("pa-login").classList.toggle("hidden", unlocked); $("pa-dashboard").classList.toggle("hidden", !unlocked); if (unlocked) updateDashboard(); });
+  $("pa-close").addEventListener("click", () => { $("portfolio-admin-overlay").classList.remove("open"); $("portfolio-admin-overlay").setAttribute("aria-hidden","true"); });
+  $("portfolio-admin-overlay").addEventListener("click", e => { if (e.target === $("portfolio-admin-overlay")) $("pa-close").click(); });
+  $("pa-login-form").addEventListener("submit", e => { e.preventDefault(); if ($("pa-pin").value === ADMIN_PIN) { unlocked = true; $("pa-login-error").textContent = ""; $("pa-login").classList.add("hidden"); $("pa-dashboard").classList.remove("hidden"); updateDashboard(); } else { $("pa-login-error").textContent = "Incorrect PIN. Check the ADMIN_PIN value in the script."; } });
+  $("pa-logout").addEventListener("click", () => { unlocked = false; $("pa-pin").value = ""; $("pa-dashboard").classList.add("hidden"); $("pa-login").classList.remove("hidden"); });
+  $("pa-cancel-edit").addEventListener("click", resetForm);
+  $("pa-project-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("pa-title").value.trim(), description = $("pa-description").value.trim();
+    if (!name || !description) return;
+    const tech = $("pa-tech").value.split(",").map(x => x.trim()).filter(Boolean);
+    const id = $("pa-edit-id").value || ("project-" + Date.now());
+    const project = { id, name, icon:"code", accentColor:"sky", categories:[$("pa-category").value], shortDescription:description, fullDescription:description, objectives:description, problemSolved:description, features:[], techStack:{Technologies:tech}, allTechTags:tech, contributions:"Project developed by Elesabet Degu.", implementationDetails:description, githubUrl:safeUrl($("pa-github").value), liveUrl:safeUrl($("pa-live").value), imageUrl:safeUrl($("pa-image").value), previews:[], published:$("pa-is-published").checked };
+    const idx = additions.findIndex(p => p.id === id); if (idx >= 0) additions[idx] = project; else additions.unshift(project);
+    save();
+    if (typeof portfolioData !== "undefined") portfolioData.projects = portfolioData.projects.filter(p => p.id !== id);
+    refreshPublicProjects(); updateDashboard(); resetForm(); $("pa-form-message").textContent = "Project saved. It is visible in this browser if published.";
+  });
+  $("pa-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(additions,null,2)],{type:"application/json"}); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href=url; a.download="elesabet-portfolio-projects.json"; a.click(); URL.revokeObjectURL(url);
+  });
+  // Restore locally stored additions after the main page has initialized.
+  document.addEventListener("DOMContentLoaded", () => { refreshPublicProjects(); if (window.lucide) lucide.createIcons(); });
+})();
+</script>
 </body>
 </html>
